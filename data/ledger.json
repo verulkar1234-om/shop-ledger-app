@@ -1,0 +1,56 @@
+{
+  "customers": [
+    {
+      "id": "cust_1001",
+      "name": "Aarav Traders",
+      "phone": "9876543210",
+      "address": "Main Bazaar",
+      "createdAt": "2026-06-01T10:00:00.000Z"
+    },
+    {
+      "id": "cust_1002",
+      "name": "Meera Stores",
+      "phone": "9123456780",
+      "address": "Station Road",
+      "createdAt": "2026-06-01T10:01:00.000Z"
+    }
+  ],
+  "entries": [
+    {
+      "id": "entry_1001",
+      "customerId": "cust_1001",
+      "date": "2026-06-01",
+      "type": "debit",
+      "amount": 2450,
+      "description": "Grocery stock purchase",
+      "createdAt": "2026-06-01T10:02:00.000Z"
+    },
+    {
+      "id": "entry_1002",
+      "customerId": "cust_1001",
+      "date": "2026-06-01",
+      "type": "credit",
+      "amount": 1000,
+      "description": "Cash payment",
+      "createdAt": "2026-06-01T10:03:00.000Z"
+    },
+    {
+      "id": "entry_1003",
+      "customerId": "cust_1002",
+      "date": "2026-06-01",
+      "type": "debit",
+      "amount": 1280,
+      "description": "Monthly goods",
+      "createdAt": "2026-06-01T10:04:00.000Z"
+    },
+    {
+      "id": "entry_1780309245705_xo9o0c",
+      "customerId": "cust_1002",
+      "date": "2026-06-01",
+      "type": "debit",
+      "amount": 2322,
+      "description": "cash",
+      "createdAt": "2026-06-01T10:20:45.705Z"
+    }
+  ]
+}

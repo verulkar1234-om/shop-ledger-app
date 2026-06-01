@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop Ledger</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Shop Ledger</p>
+          <h1>Daily accounts</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="refreshButton" title="Refresh ledger" aria-label="Refresh ledger">
+            <span aria-hidden="true">↻</span>
+          </button>
+          <button class="button secondary" id="exportButton">Export CSV</button>
+        </div>
+      </header>
+
+      <section class="metrics" aria-label="Ledger totals">
+        <article class="metric">
+          <span>Total debit</span>
+          <strong id="totalDebit">₹0</strong>
+        </article>
+        <article class="metric">
+          <span>Total credit</span>
+          <strong id="totalCredit">₹0</strong>
+        </article>
+        <article class="metric highlight">
+          <span>Net receivable</span>
+          <strong id="netBalance">₹0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel side-panel">
+          <div class="panel-header">
+            <h2>Customers</h2>
+            <span id="customerCount">0</span>
+          </div>
+          <input class="input" id="searchInput" type="search" placeholder="Search customers" autocomplete="off">
+          <div class="customer-list" id="customerList"></div>
+        </aside>
+
+        <section class="panel detail-panel">
+          <div class="tabs" role="tablist" aria-label="Ledger forms">
+            <button class="tab active" data-tab="entry" type="button">New entry</button>
+            <button class="tab" data-tab="customer" type="button">New customer</button>
+          </div>
+
+          <form class="form active" id="entryForm">
+            <div class="form-grid">
+              <label>
+                Customer
+                <select class="input" id="entryCustomer" required></select>
+              </label>
+              <label>
+                Date
+                <input class="input" id="entryDate" type="date" required>
+              </label>
+              <label>
+                Type
+                <select class="input" id="entryType">
+                  <option value="debit">Debit: customer owes</option>
+                  <option value="credit">Credit: customer paid</option>
+                </select>
+              </label>
+              <label>
+                Amount
+                <input class="input" id="entryAmount" type="number" min="1" step="0.01" placeholder="0.00" required>
+              </label>
+            </div>
+            <label>
+              Details
+              <input class="input" id="entryDescription" type="text" placeholder="Invoice, payment note, or item details">
+            </label>
+            <button class="button" type="submit">Save entry</button>
+          </form>
+
+          <form class="form" id="customerForm">
+            <div class="form-grid">
+              <label>
+                Name
+                <input class="input" id="customerName" type="text" placeholder="Customer or business name" required>
+              </label>
+              <label>
+                Phone
+                <input class="input" id="customerPhone" type="tel" placeholder="Phone number">
+              </label>
+            </div>
+            <label>
+              Address
+              <input class="input" id="customerAddress" type="text" placeholder="Market, street, or area">
+            </label>
+            <button class="button" type="submit">Add customer</button>
+          </form>
+
+          <div class="ledger-header">
+            <div>
+              <h2>Ledger entries</h2>
+              <p id="activeCustomerLabel">All customers</p>
+            </div>
+            <button class="button secondary" id="clearFilterButton" type="button">Show all</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Details</th>
+                  <th>Debit</th>
+                  <th>Credit</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="entryTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

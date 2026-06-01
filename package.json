@@ -1,0 +1,15 @@
+{
+  "name": "shop-ledger-app",
+  "version": "1.0.0",
+  "description": "Simple full-stack shop ledger app with frontend, backend, and JSON database.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "ledger",
+    "shop",
+    "accounts"
+  ],
+  "license": "MIT"
+}
